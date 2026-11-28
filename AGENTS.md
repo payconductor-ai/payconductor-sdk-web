@@ -34,7 +34,7 @@ Monorepo de um SDK de pagamentos multi-framework, construído com **Bun workspac
   - `hooks/` — hooks públicos: `use-payconductor.ts`, `use-element.ts` (`usePayconductorElement`), `use-three-ds.ts`, `use-tokenize.ts`, `use-tokenizer.ts`, reexportados por `hooks/index.ts`.
   - `three-ds/` e `tokenizer/` — SDKs especializados, com `api.ts`, `handler.ts`, `providers/` e `types.ts`.
   - `iframe/constants.ts` e `iframe/types.ts` — **arquivos sincronizados** (ver seção 6).
-- `library/v1/src/esm/` — entradas dos bundles de CDN (`three-ds.ts`, `tokenizer.ts`) que expõem classes em `window`.
+- `library/v1/src/esm/` — entradas dos bundles de CDN (`three-ds.ts`, `tokenizer.ts`, `shopify-storefront.ts`, `wake-storefront.ts`) que expõem classes em `window`.
 
 ## 4. Comandos
 
@@ -51,7 +51,7 @@ bun run build          # clean:src + mitosis build
 npm run lint           # eslint + regras do @builder.io/mitosis
 
 # Build dos bundles de CDN (esm -> IIFE) — em library/v1
-bun run build:sdk      # gera dist/payconductor-3ds.js e dist/payconductor-tokenizer.js
+bun run build:sdk      # gera dist/payconductor-3ds.js, dist/payconductor-tokenizer.js, dist/payconductor-shopify-storefront.js e dist/payconductor-wake-storefront.js
 
 # Build de tudo — em library/v1
 npm run build:all

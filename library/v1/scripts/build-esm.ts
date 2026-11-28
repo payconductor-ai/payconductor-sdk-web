@@ -31,6 +31,11 @@ async function main() {
 			entryPoints: ["src/esm/shopify-storefront.ts"],
 			outfile: `${outdir}/payconductor-shopify-storefront.js`,
 		}),
+		build({
+			...shared,
+			entryPoints: ["src/esm/wake-storefront.ts"],
+			outfile: `${outdir}/payconductor-wake-storefront.js`,
+		}),
 	]);
 
 	console.log("Build complete: dist/");

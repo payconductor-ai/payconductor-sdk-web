@@ -1,7 +1,8 @@
-import { PayConductorContextValue } from "./types";
-import { PayConductor3DSSDK } from "./three-ds";
-import { PayConductorTokenizerSDK } from "./tokenizer";
-import { PayConductorShopifyStorefrontSDK } from "./shopify-storefront";
+import type { PayConductorContextValue } from "./types";
+import type { PayConductor3DSSDK } from "./three-ds";
+import type { PayConductorTokenizerSDK } from "./tokenizer";
+import type { PayConductorShopifyStorefrontSDK } from "./shopify-storefront";
+import type { PayConductorWakeStorefrontSDK } from "./wake-storefront";
 
 export interface PayConductor3DSElement {
 	container: () => HTMLElement | null;
@@ -124,6 +125,30 @@ interface KrAuthenticateConstructor {
 	new (publicKey: string, options?: { element?: HTMLElement }): KrAuthenticateInstance;
 }
 
+/**
+ * Fbits — plataforma de storefront da Wake Commerce (o checkout da Wake expõe `Fbits.Gateway`).
+ * O conector `wake-storefront` usa essa API para registrar os callbacks do cartão.
+ */
+interface FbitsGatewayPagamento {
+	/** Registra os callbacks do formulário de cartão injetado em `[data-gateway-cartao]`. */
+	Adicionar(
+		paymentId: string,
+		onValidate: () => boolean | Promise<boolean>,
+		onPay: () => void,
+		onLoaded: () => void,
+	): void;
+}
+
+interface FbitsGatewayUtils {
+	/** Lê um parâmetro da query string da página (ex.: `pagamento`). */
+	GetParameterByName(name: string, url?: string): string | null;
+}
+
+interface FbitsGateway {
+	Pagamento?: FbitsGatewayPagamento;
+	Utils?: FbitsGatewayUtils;
+}
+
 declare global {
 	type PagSeguroAuthRequestGlobal = PagSeguroAuthRequest;
 
@@ -134,9 +159,15 @@ declare global {
 		PagSeguro?: PagSeguroSDK;
 		TDS?: TDSSDK;
 		KrAuthenticate?: KrAuthenticateConstructor;
+		/** Classes expostas pelos bundles de CDN (`sdk/v1/latest/*`). */
 		PayConductor3DSSDK?: typeof PayConductor3DSSDK;
 		PayConductorTokenizerSDK?: typeof PayConductorTokenizerSDK;
+		/** Bundles de integração por e-commerce (não fazem parte do SDK principal). */
 		PayConductorShopifyStorefrontSDK?: typeof PayConductorShopifyStorefrontSDK;
+		PayConductorWakeStorefrontSDK?: typeof PayConductorWakeStorefrontSDK;
+		/** Objeto global da Shopify; `routes.root` resolve a raiz da loja. */
 		Shopify?: { routes?: { root?: string } };
+		/** API de checkout da Wake Commerce (Fbits). */
+		Fbits?: { Gateway?: FbitsGateway };
 	}
 }
